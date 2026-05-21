@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gen Z Party — Official Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* Gen Z gradient accents */
+        :root {
+            --neon-pink: #ff2d75;
+            --electric-blue: #00c2ff;
+            --lime-green: #b9ff66;
+            --deep-purple: #6a0dad;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-pink);
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* header / nav */
+        header {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(16px);
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fff, var(--neon-pink), var(--electric-blue));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #eee;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: var(--neon-pink);
+        }
+
+        .ig-btn {
+            background: linear-gradient(45deg, #f09433, #d62976);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white !important;
+        }
+
+        /* hero */
+        .hero {
+            padding: 4rem 0 5rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .hero .highlight {
+            background: linear-gradient(120deg, var(--lime-green), var(--electric-blue));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 650px;
+            margin: 1.5rem auto;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--neon-pink);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #ff1464;
+            transform: scale(1.02);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--electric-blue);
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-outline:hover {
+            background: var(--electric-blue);
+            color: black;
+        }
+
+        /* manifesto */
+        .section {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+        .section-title span {
+            color: var(--lime-green);
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: #0e0e0e;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: 0.25s ease;
+            border: 1px solid #1f1f1f;
+        }
+        .card:hover {
+            border-color: var(--neon-pink);
+            transform: translateY(-6px);
+        }
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .card p {
+            color: #b0b0b0;
+            line-height: 1.4;
+        }
+
+        /* issues grid */
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .issue-item {
+            background: #0a0a0a;
+            border-left: 4px solid var(--neon-pink);
+            padding: 1.2rem;
+            border-radius: 16px;
+        }
+
+        /* form */
+        .form-card {
+            background: #0c0c0c;
+            border-radius: 32px;
+            padding: 2rem;
+            max-width: 550px;
+            margin: 2rem auto 0;
+            border: 1px solid #222;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #1a1a1a;
+            border: 1px solid #2c2c2c;
+            border-radius: 40px;
+            color: white;
+            font-family: inherit;
+        }
+        textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+        button[type="submit"] {
+            width: 100%;
+            background: var(--electric-blue);
+            font-weight: bold;
+            border: none;
+            padding: 1rem;
+            border-radius: 40px;
+            color: black;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* insta section */
+        .insta-embed {
+            background: linear-gradient(145deg, #0e0e0e, #030303);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .fake-ig-card {
+            background: #262626;
+            border-radius: 20px;
+            padding: 1rem;
+            max-width: 380px;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .ig-icon {
+            background: linear-gradient(45deg, #f77737, #fd1d1d);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .ig-link {
+            color: var(--electric-blue);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid #111;
+            color: #6c6c6c;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 700px) {
+            .hero h2 { font-size: 2.3rem; }
+            .section-title { font-size: 1.8rem; }
+            .nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="nav">
+            <div class="logo">
+                <h1>⚡ GEN Z PARTY</h1>
+                <p>भविष्य की राजनीति • नई सोच</p>
+            </div>
+            <div class="nav-links">
+                <a href="#manifesto">मेनिफेस्टो</a>
+                <a href="#issues">मुद्दे</a>
+                <a href="#join">जुड़ें</a>
+                <a href="https://www.instagram.com/officialgenz.pk?igsh=enJrd2h2ZzY3dzZo" target="_blank" class="ig-btn">📸 Instagram</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Hero section -->
+        <div class="hero">
+            <h2>अब राजनीति <span class="highlight">हमारी भाषा में</span></h2>
+            <p>हम वो पार्टी हैं जो पुरानी रट्टा मार राजनीति को बदलकर <strong>Gen Z की आवाज़</strong> बन रही है। जुड़ें, बदलाव का हिस्सा बनें।</p>
+            <div class="btn-group">
+                <a href="#join" class="btn-primary">साथ जुड़ें →</a>
+                <a href="#manifesto" class="btn-outline">हमारा एजेंडा</a>
+            </div>
+        </div>
+
+        <!-- Manifesto Section -->
+        <div id="manifesto" class="section">
+            <h2 class="section-title">📜 <span>जन घोषणा पत्र</span> / MANIFESTO</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>📚 1. शिक्षा + स्किल्स</h3>
+                    <p>हर Gen Z तक फ्री में डिजिटल स्किल्स, AI कोर्स और प्रैक्टिकल नॉलेज। डिग्री के साथ इंटर्नशिप गारंटी।</p>
+                </div>
+                <div class="card">
+                    <h3>💼 2. युवा एम्प्लॉयमेंट</h3>
+                    <p>स्टार्टअप इकोसिस्टम, फ्रीलांसिंग हब और गवर्नमेंट में Gen Z कोटा। सरकारी नौकरियों में पेपर आधारित भ्रष्टाचार खत्म।</p>
+                </div>
+                <div class="card">
+                    <h3>🌍 3. जलवायु बदलाव</h3>
+                    <p>100% रिन्यूएबल एनर्जी टारगेट, कॉलेजों में ग्रीन क्लब्स, प्लास्टिक-फ्री सिटीज अभियान।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Issues -->
+        <div id="issues" class="section">
+            <h2 class="section-title">🎯 <span>मुद्दे जो मायने रखते हैं</span></h2>
+            <div class="issues-grid">
+                <div class="issue-item">🧠 मानसिक स्वास्थ्य पर बात</div>
+                <div class="issue-item">🏳️‍🌈 इक्वलिटी + LGBTQ+ राइट्स</div>
+                <div class="issue-item">📱 डिजिटल प्राइवेसी कानून</div>
+                <div class="issue-item">🎓 एजुकेशन लोन वेवर</div>
+                <div class="issue-item">🏠 छात्रों के लिए सस्ते किराए</div>
+                <div class="issue-item">🗣️ फ्री स्पीच + सुरक्षित सोशल मीडिया</div>
+            </div>
+        </div>
+
+        <!-- Instagram Official Link -->
+        <div class="section">
+            <h2 class="section-title">📱 <span>हमसे जुड़ें</span> Instagram पर</h2>
+            <div class="insta-embed">
+                <p style="margin-bottom: 0.8rem;">🔥 Gen Z का असली तूफान 🔥</p>
+                <div class="fake-ig-card">
+                    <div class="ig-icon">📸</div>
+                    <div><strong>@officialgenz.pk</strong><br>Official Gen Z Party</div>
+                    <a href="https://www.instagram.com/officialgenz.pk?igsh=enJrd2h2ZzY3dzZo" target="_blank" class="ig-link">Open →</a>
+                </div>
+                <p style="margin-top: 1rem;">👉 <a href="https://www.instagram.com/officialgenz.pk?igsh=enJrd2h2ZzY3dzZo" target="_blank" style="color: var(--lime-green);">instagram.com/officialgenz.pk</a> पर रोज़ाना मीम्स, पोल्स और असली राजनीति की बातें।</p>
+            </div>
+        </div>
+
+        <!-- Join section / volunteer form -->
+        <div id="join" class="section">
+            <h2 class="section-title">✊ <span>चेंज का हिस्सा बनो</span> – वालंटियर फॉर्म</h2>
+            <div class="form-card">
+                <form id="volunteerForm">
+                    <input type="text" placeholder="आपका नाम" id="name" required>
+                    <input type="email" placeholder="ईमेल / Insta ID" id="email" required>
+                    <input type="text" placeholder="शहर / कॉलेज" id="city">
+                    <textarea rows="3" placeholder="आप कैसे योगदान देना चाहोगे? (कैंपेन, मीम्स, इवेंट...)"></textarea>
+                    <button type="submit">🚀 ज्वाइन द मूवमेंट</button>
+                </form>
+                <p style="font-size: 0.75rem; margin-top: 1rem; color: #777;">*हम तुम्हारी डिटेल सुरक्षित रखेंगे। बस इंस्टाग्राम या वॉट्सऐप पर टीम कॉन्टैक्ट करेगी।</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>⚡ GEN Z PARTY — by youth, for youth. भ्रष्टाचार नहीं, विचार। नफरत नहीं, बहस।<br>
+        📍 फॉलो करो : <a href="https://www.instagram.com/officialgenz.pk?igsh=enJrd2h2ZzY3dzZo" style="color: var(--neon-pink);" target="_blank">@officialgenz.pk</a> | 🧠 एक नई राजनीतिक शुरुआत </p>
+        <p style="margin-top: 1rem;">© 2025 Gen Z Party — डिज़ाइन for the next generation</p>
+    </div>
+</footer>
+
+<script>
+    // Just a simple alert on form submit (demo)
+    const form = document.getElementById('volunteerForm');
+    if(form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('🎉 धन्यवाद! Gen Z Party फैमिली में स्वागत है। जल्द ही हम Instagram DM पर कॉन्टैक्ट करेंगे। 🔥');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
